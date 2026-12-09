@@ -4,157 +4,347 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#eee6d5">
+<meta name="theme-color" content="#e9dfc9">
 <title>使用済みパンツ愛護団体｜公式サイト</title>
 <style>
 :root{
-  --paper:#f3eddf;
-  --paper-light:#fbf8f0;
-  --ink:#292b25;
-  --muted:#777365;
-  --green:#34483d;
-  --green-soft:#e7e9df;
-  --wine:#7a3e3d;
-  --gold:#a78a55;
-  --line:#d6cbb6;
-  --shadow:rgba(48,43,32,.10);
+  --paper:#e9dfc9;
+  --light:#f7f0df;
+  --dark:#292d24;
+  --green:#354638;
+  --green2:#52634a;
+  --wine:#783c3b;
+  --gold:#a48750;
+  --line:#b9a982;
+  --muted:#77705e;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;color:var(--ink);background:var(--paper);
+  margin:0;color:var(--dark);background:var(--paper);
   font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;
-  line-height:1.95;letter-spacing:.025em;overflow-x:hidden;
-  background-image:radial-gradient(rgba(94,77,49,.055) .65px,transparent .65px);
-  background-size:7px 7px;
+  line-height:1.9;letter-spacing:.035em;overflow-x:hidden;
+  background-image:
+    radial-gradient(rgba(90,70,40,.10) .6px,transparent .6px),
+    linear-gradient(90deg,transparent 49.8%,rgba(100,80,50,.025) 50%,transparent 50.2%);
+  background-size:6px 6px,100% 100%;
 }
 a{color:inherit}
 .topbar{
-  min-height:34px;padding:5px 14px;background:var(--green);color:#f6f0e4;
-  display:flex;align-items:center;justify-content:center;text-align:center;
-  font-family:Georgia,"Times New Roman",serif;font-size:10px;letter-spacing:.24em;
+  padding:7px 12px;background:var(--wine);color:#f4e9d1;
+  text-align:center;font-family:Georgia,serif;font-size:10px;
+  letter-spacing:.28em;border-bottom:3px double #c4aa78;
 }
 header{
-  position:sticky;top:0;z-index:20;background:rgba(243,237,223,.95);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:30;background:rgba(233,223,201,.96);
+  border-bottom:3px double var(--line);backdrop-filter:blur(8px);
 }
-.nav{max-width:1120px;margin:auto;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.brand{text-decoration:none;font-size:16px;font-weight:700;letter-spacing:.10em;line-height:1.35;color:var(--green)}
-.brand small{display:block;margin-top:3px;font-family:Georgia,"Times New Roman",serif;font-size:9px;font-weight:400;letter-spacing:.19em;color:var(--muted)}
-nav{display:flex;align-items:center;gap:27px}
-nav a{text-decoration:none;font-family:Georgia,"Times New Roman",serif;font-size:11px;letter-spacing:.18em;color:var(--green);transition:color .2s}
+.nav{
+  max-width:1200px;margin:auto;padding:12px 25px;
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+}
+.brand{
+  text-decoration:none;color:var(--green);font-size:16px;
+  font-weight:bold;letter-spacing:.1em;line-height:1.3;
+}
+.brand small{
+  display:block;margin-top:4px;font:9px Georgia,serif;
+  letter-spacing:.18em;color:var(--muted);
+}
+nav{display:flex;gap:24px}
+nav a{
+  text-decoration:none;font:11px Georgia,serif;
+  letter-spacing:.18em;color:var(--green);
+}
 nav a:hover{color:var(--wine)}
 .hero{
-  min-height:620px;position:relative;display:grid;place-items:center;text-align:center;
-  padding:92px 22px 105px;overflow:hidden;background:var(--green);
-  color:var(--paper-light);
+  position:relative;overflow:hidden;padding:65px 22px 75px;
+  background:
+    linear-gradient(rgba(39,55,43,.88),rgba(39,55,43,.92)),
+    repeating-linear-gradient(45deg,#425342 0,#425342 2px,#394a3b 2px,#394a3b 5px);
+  color:var(--light);text-align:center;
 }
-.hero:before,.hero:after{content:"";position:absolute;pointer-events:none}
-.hero:before{inset:18px;border:1px solid rgba(218,197,151,.62)}
-.hero:after{inset:27px;border:1px solid rgba(218,197,151,.25)}
-.hero-inner{position:relative;z-index:2;max-width:900px;padding:25px 12px}
-.eyebrow{font-family:Georgia,"Times New Roman",serif;font-size:11px;letter-spacing:.34em;color:#d8c59a}
-.ornament{display:flex;align-items:center;justify-content:center;gap:13px;margin:24px auto;color:#d8c59a;font-size:17px}
-.ornament:before,.ornament:after{content:"";width:58px;height:1px;background:#bda779}
-.hero h1{margin:15px 0 18px;font-size:clamp(38px,7vw,76px);font-weight:500;line-height:1.45;letter-spacing:.12em}
-.hero h1 span{display:inline-block;border-top:1px solid rgba(218,197,151,.75);border-bottom:1px solid rgba(218,197,151,.75);padding:12px 25px 17px}
-.tagline{margin:22px 0 0;font-size:clamp(14px,2vw,18px);letter-spacing:.17em;color:#eee5d4}
-.hero-note{display:inline-block;margin-top:30px;padding:7px 18px;border:1px solid #bda779;color:#e2d2ad;font-family:Georgia,"Times New Roman",serif;font-size:10px;letter-spacing:.2em}
-.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:Georgia,"Times New Roman",serif;font-size:9px;letter-spacing:.28em;color:#e3d7bd}
-.scroll:after{content:"";display:block;width:1px;height:27px;background:#bda779;margin:8px auto 0}
-.quicknav{max-width:990px;margin:-1px auto 0;padding:0 22px;position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper-light);border:1px solid var(--line);border-top:0}
-.quicknav a{padding:20px 10px;text-align:center;text-decoration:none;border-right:1px solid var(--line);font-size:14px;transition:background .2s,color .2s}
-.quicknav a:last-child{border-right:0}
-.quicknav a:hover{background:var(--green-soft);color:var(--wine)}
-.quicknav small{display:block;margin-bottom:4px;font-family:Georgia,"Times New Roman",serif;font-size:9px;letter-spacing:.22em;color:var(--gold)}
-main{max-width:1030px;margin:auto;padding:100px 26px 65px}
-.section{margin:0 0 108px;scroll-margin-top:105px}
-.section-head{text-align:center;margin-bottom:34px}
-.section-head .en{display:block;font-family:Georgia,"Times New Roman",serif;color:var(--gold);font-size:10px;letter-spacing:.3em}
-.section-head h2{margin:5px 0 0;font-size:clamp(25px,4vw,36px);font-weight:500;letter-spacing:.15em;color:var(--green)}
-.section-head h2:after{content:"✦";display:block;margin:10px auto 0;color:var(--gold);font-size:13px}
-.panel{position:relative;background:var(--paper-light);border:1px solid var(--line);padding:clamp(25px,5vw,52px);box-shadow:0 8px 24px var(--shadow)}
-.panel:before{content:"";position:absolute;inset:7px;border:1px solid rgba(167,138,85,.24);pointer-events:none}
-.panel p{position:relative;margin:0 0 17px}
+.hero:before{
+  content:"";position:absolute;inset:14px;
+  border:1px solid #bda575;pointer-events:none;
+}
+.hero:after{
+  content:"";position:absolute;inset:21px;
+  border:1px solid rgba(189,165,117,.45);pointer-events:none;
+}
+.corner{
+  position:absolute;color:#c6ad7a;font-size:34px;line-height:1;
+}
+.c1{top:25px;left:29px}.c2{top:25px;right:29px;transform:scaleX(-1)}
+.c3{bottom:25px;left:29px;transform:scaleY(-1)}
+.c4{bottom:25px;right:29px;transform:scale(-1)}
+.hero-inner{position:relative;z-index:2;max-width:900px;margin:auto}
+.hero-kicker{
+  font:11px Georgia,serif;letter-spacing:.32em;color:#d7c49b;
+}
+.hero h1{
+  margin:20px 0 10px;font-size:clamp(37px,7vw,75px);
+  font-weight:500;line-height:1.45;letter-spacing:.13em;
+  text-shadow:2px 3px 0 #17251b;
+}
+.hero h1 span{
+  display:inline-block;padding:8px 25px 14px;
+  border-top:1px solid #bda575;border-bottom:1px solid #bda575;
+}
+.hero-sub{
+  margin:16px auto 0;font-size:14px;letter-spacing:.17em;color:#e7ddc9;
+}
+.hero-divider{margin:20px auto;color:#c8ad77;font-size:21px}
+.hero-stamp{
+  display:inline-block;margin-top:20px;padding:8px 17px;
+  border:2px solid #bda575;color:#e6d4ad;
+  font:10px Georgia,serif;letter-spacing:.2em;
+  transform:rotate(-2deg);
+}
+.hero-side{
+  position:absolute;top:50%;font:10px Georgia,serif;
+  letter-spacing:.25em;color:#c6ad7a;writing-mode:vertical-rl;
+}
+.hero-side.left{left:38px;transform:translateY(-50%) rotate(180deg)}
+.hero-side.right{right:38px;transform:translateY(-50%)}
+.hero-bottom{
+  position:relative;z-index:2;margin:40px auto 0;
+  display:flex;justify-content:center;align-items:center;gap:16px;
+  color:#c6ad7a;font:9px Georgia,serif;letter-spacing:.22em;
+}
+.hero-bottom:before,.hero-bottom:after{
+  content:"";height:1px;width:55px;background:#a78e5e;
+}
+.quicknav{
+  max-width:1100px;margin:-1px auto 0;padding:0 20px;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  position:relative;z-index:3;
+}
+.quicknav a{
+  text-align:center;text-decoration:none;padding:17px 8px;
+  background:var(--light);border:1px solid var(--line);
+  border-right:0;transition:.2s;
+}
+.quicknav a:last-child{border-right:1px solid var(--line)}
+.quicknav a:hover{background:#ded2b8;color:var(--wine)}
+.quicknav small{
+  display:block;font:10px Georgia,serif;letter-spacing:.2em;
+  color:var(--wine);
+}
+.quicknav strong{font-size:13px;font-weight:600}
+main{max-width:1150px;margin:auto;padding:85px 25px 70px}
+.section{
+  margin-bottom:105px;scroll-margin-top:110px;
+}
+.section-head{
+  display:flex;align-items:center;justify-content:center;
+  gap:18px;margin-bottom:30px;text-align:center;
+}
+.section-head:before,.section-head:after{
+  content:"";height:1px;flex:1;max-width:180px;background:var(--gold);
+}
+.section-head .en{
+  display:block;font:10px Georgia,serif;
+  letter-spacing:.26em;color:var(--wine);
+}
+.section-head h2{
+  margin:3px 0 0;font-size:clamp(23px,4vw,34px);
+  font-weight:500;letter-spacing:.13em;color:var(--green);
+}
+.panel{
+  position:relative;background:var(--light);
+  border:1px solid var(--line);padding:clamp(25px,5vw,48px);
+  box-shadow:4px 5px 0 rgba(65,54,35,.10);
+}
+.panel:before{
+  content:"";position:absolute;inset:7px;
+  border:1px solid rgba(164,135,80,.35);pointer-events:none;
+}
+.panel:after{
+  content:"✦  ARCHIVE No. 01  ✦";
+  position:absolute;right:22px;top:-12px;
+  padding:2px 12px;background:var(--wine);color:#f3e8d1;
+  font:9px Georgia,serif;letter-spacing:.16em;
+}
+.panel p{position:relative;margin:0 0 16px}
 .panel p:last-child{margin-bottom:0}
-.lead{font-size:clamp(17px,2.4vw,21px);font-weight:600;line-height:2.05;color:var(--green)}
+.lead{
+  font-size:clamp(17px,2.5vw,22px);
+  font-weight:bold;line-height:2.05;color:var(--green);
+}
 .accent{color:var(--wine)}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.mini-card{min-height:155px;padding:24px 25px;background:var(--paper-light);border:1px solid var(--line);position:relative}
-.mini-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
-.mini-card:nth-child(2):before{background:var(--wine)}
-.mini-card:nth-child(3):before{background:var(--green)}
-.mini-card:nth-child(4):before{background:#8b8877}
-.mini-card b{display:block;margin:8px 0 5px;font-size:17px;font-weight:600;color:var(--green)}
-.num{font-family:Georgia,"Times New Roman",serif;font-size:10px;letter-spacing:.2em;color:var(--gold)}
-ul{padding-left:1.3em;margin:0}li{padding:6px 0}
+.two-col{
+  display:grid;grid-template-columns:1fr 1fr;gap:17px;
+}
+.mini-card{
+  position:relative;min-height:165px;padding:24px 24px 22px;
+  background:var(--light);border:1px solid var(--line);
+  box-shadow:3px 4px 0 rgba(65,54,35,.09);
+}
+.mini-card:nth-child(2),.mini-card:nth-child(4){transform:translateY(13px)}
+.mini-card:before{
+  content:"";position:absolute;inset:5px;
+  border:1px solid rgba(164,135,80,.25);pointer-events:none;
+}
+.mini-card:after{
+  content:"";position:absolute;top:-1px;left:20px;
+  width:38px;height:4px;background:var(--wine);
+}
+.mini-card:nth-child(2):after{background:var(--green)}
+.mini-card:nth-child(3):after{background:var(--gold)}
+.mini-card:nth-child(4):after{background:#817b68}
+.num{
+  font:10px Georgia,serif;letter-spacing:.22em;color:var(--wine);
+}
+.mini-card b{
+  display:block;margin:9px 0 6px;font-size:17px;
+  font-weight:600;color:var(--green);
+}
 .action-list{list-style:none;padding:0}
-.action-list li{border-bottom:1px solid var(--line);padding:13px 0;font-weight:600}
-.action-list li:before{content:"—";color:var(--gold);margin-right:12px}
+.action-list li{
+  border-bottom:1px dashed var(--line);padding:12px 0;
+}
 button,.line-button{
-  display:inline-block;margin-top:20px;padding:10px 24px;border:1px solid var(--green);
-  background:var(--green);color:var(--paper-light);font-family:inherit;font-size:13px;
-  letter-spacing:.08em;text-decoration:none;cursor:pointer;transition:background .2s,color .2s;
+  display:inline-block;margin-top:20px;padding:10px 22px;
+  border:1px solid var(--green);background:var(--green);
+  color:var(--light);font-family:inherit;font-size:12px;
+  letter-spacing:.1em;text-decoration:none;cursor:pointer;
+  transition:.2s;
 }
-button:hover,.line-button:hover{background:var(--paper-light);color:var(--green)}
-.hidden{display:none;margin-top:20px;padding:19px 21px;background:var(--green-soft);border-left:2px solid var(--gold)}
-.notice{margin-top:25px;padding:15px 19px;border:1px solid var(--line);background:#f1ebdd;color:#665f50;font-size:12px}
-.contact{position:relative;text-align:center;padding:48px 25px;background:var(--green);color:var(--paper-light);border:1px solid #bda779;outline:1px solid rgba(189,167,121,.4);outline-offset:7px}
-.contact .section-head h2{color:var(--paper-light)}
-.contact .section-head .en{color:#d8c59a}
-.contact .section-head h2:after{color:#d8c59a}
-.contact p{color:#e8dfce}
-.contact .line-button{background:transparent;border-color:#d8c59a;color:#f4ead7}
-.contact .line-button:hover{background:#d8c59a;color:var(--green)}
-footer{margin-top:20px;padding:34px 20px;text-align:center;background:#e7dfcf;border-top:1px solid var(--line);font-size:10px;letter-spacing:.1em;color:var(--muted)}
-footer strong{display:block;margin-bottom:6px;font-size:14px;font-weight:600;color:var(--green)}
+button:hover,.line-button:hover{
+  background:var(--wine);border-color:var(--wine);
+}
+.hidden{
+  display:none;margin-top:20px;padding:20px;
+  background:#e8e1ce;border-left:3px solid var(--gold);
+}
+.notice{
+  margin-top:25px;padding:15px 19px;
+  border:1px dashed var(--wine);background:#eee4d1;
+  color:#67594a;font-size:12px;
+}
+.seal{
+  display:inline-flex;width:82px;height:82px;border:2px solid var(--wine);
+  border-radius:50%;align-items:center;justify-content:center;
+  color:var(--wine);font:10px Georgia,serif;letter-spacing:.08em;
+  text-align:center;line-height:1.4;transform:rotate(-12deg);
+}
+.contact{
+  position:relative;text-align:center;padding:45px 25px;
+  color:var(--light);background:var(--green);
+  border:4px double #bba477;outline:1px solid var(--green);
+  outline-offset:5px;
+}
+.contact:before,.contact:after{
+  content:"❧";position:absolute;top:14px;color:#c4aa78;font-size:28px;
+}
+.contact:before{left:20px}
+.contact:after{right:20px;transform:scaleX(-1)}
+.contact .section-head h2{color:var(--light)}
+.contact .section-head .en{color:#d3bd91}
+.contact .section-head:before,.contact .section-head:after{background:#bba477}
+.contact p{color:#e6dcc8}
+.contact .line-button{
+  background:transparent;border-color:#c6ad7a;color:#f5ead4;
+}
+.contact .line-button:hover{background:#c6ad7a;color:var(--green)}
+.footer-top{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin-bottom:15px;color:var(--gold);font-size:14px;
+}
+footer{
+  margin-top:25px;padding:35px 20px;text-align:center;
+  background:#dcd0b8;border-top:3px double var(--line);
+  color:var(--muted);font-size:10px;letter-spacing:.1em;
+}
+footer strong{
+  display:block;margin-bottom:6px;color:var(--green);
+  font-size:14px;font-weight:600;
+}
 @media(max-width:700px){
-  .nav{padding:11px 15px;gap:10px}.brand{font-size:12px}.brand small{font-size:7px;letter-spacing:.12em}
-  nav{gap:12px}nav a{font-size:9px;letter-spacing:.1em}
-  .hero{min-height:550px;padding:75px 18px 90px}.hero:before{inset:12px}.hero:after{inset:20px}
-  .hero h1{letter-spacing:.08em}.hero h1 span{padding:10px 14px 13px}.eyebrow{font-size:9px;letter-spacing:.22em}
-  .quicknav{padding:0 12px}.quicknav a{padding:15px 5px;font-size:12px}.quicknav small{font-size:8px}
-  main{padding:76px 16px 45px}.section{margin-bottom:82px}.two-col{grid-template-columns:1fr;gap:12px}
-  .panel{padding:28px 23px}.contact{padding:38px 18px}
+  .nav{padding:10px 13px;gap:8px}
+  .brand{font-size:11px}.brand small{font-size:6px;letter-spacing:.1em}
+  nav{gap:10px}nav a{font-size:9px;letter-spacing:.1em}
+  .hero{padding:75px 18px 60px;min-height:520px}
+  .hero:before{inset:10px}.hero:after{inset:17px}
+  .hero-side{font-size:8px}.hero-side.left{left:22px}.hero-side.right{right:22px}
+  .hero h1{font-size:clamp(35px,8vw,58px)}
+  .hero h1 span{padding:7px 12px 12px}
+  .hero-sub{font-size:12px}
+  .quicknav{padding:0 12px}
+  .quicknav a{padding:13px 4px}
+  .quicknav strong{font-size:11px}
+  .quicknav small{font-size:8px}
+  main{padding:70px 15px 45px}
+  .section{margin-bottom:80px}
+  .section-head{gap:8px}
+  .section-head:before,.section-head:after{max-width:45px}
+  .two-col{grid-template-columns:1fr;gap:13px}
+  .mini-card:nth-child(2),.mini-card:nth-child(4){transform:none}
+  .panel{padding:28px 22px}
+  .panel:after{right:13px;font-size:8px}
+  .contact{padding:38px 17px}
 }
-@media(max-width:390px){.brand{font-size:10px}nav{gap:8px}nav a{font-size:8px}.brand small{font-size:6px}}
+@media(max-width:370px){
+  .brand{font-size:10px}
+  nav{gap:7px}
+  nav a{font-size:8px}
+}
 </style>
 </head>
 <body>
-<div class="topbar">THE OFFICIAL WEBSITE OF A VERY SERIOUS ORGANIZATION</div>
+
+<div class="topbar">✦ &nbsp; SOCIETY ARCHIVES &nbsp; · &nbsp; OFFICIAL RECORD &nbsp; · &nbsp; ESTABLISHED 2026 &nbsp; ✦</div>
+
 <header>
   <div class="nav">
-    <a class="brand" href="#top">使用済みパンツ愛護団体<small>ALREADY USED PANTS PRESERVATION SOCIETY</small></a>
+    <a class="brand" href="#top">
+      使用済みパンツ愛護団体
+      <small>ALREADY USED PANTS PRESERVATION SOCIETY</small>
+    </a>
     <nav aria-label="メインメニュー">
-      <a href="#about">ABOUT</a><a href="#activity">ACTIVITY</a><a href="#contact">CONTACT</a>
+      <a href="#about">ABOUT</a>
+      <a href="#activity">ACTIVITY</a>
+      <a href="#contact">CONTACT</a>
     </nav>
   </div>
 </header>
 
 <section class="hero" id="top">
+  <span class="corner c1">❧</span>
+  <span class="corner c2">❧</span>
+  <span class="corner c3">❧</span>
+  <span class="corner c4">❧</span>
+  <span class="hero-side left">PRESERVATION · TRADITION · RESPECT</span>
+  <span class="hero-side right">SOCIETY ARCHIVES · 2026</span>
   <div class="hero-inner">
-    <div class="eyebrow">A SMALL STEP FOR PANTS. A BIG IDEA FOR PANTS.</div>
-    <div class="ornament">❧</div>
+    <div class="hero-kicker">THE ALREADY USED PANTS PRESERVATION SOCIETY</div>
+    <div class="hero-divider">✦ ───── ❦ ───── ✦</div>
     <h1><span>使用済みパンツ<br>愛護団体</span></h1>
-    <p class="tagline">それは衣類ではない。パンツだ。</p>
-    <div class="hero-note">OFFICIAL SITE ／ EST. 2026</div>
+    <p class="hero-sub">それは衣類ではない。パンツだ。</p>
+    <div class="hero-stamp">OFFICIAL SOCIETY · EST. 2026</div>
   </div>
-  <div class="scroll">SCROLL TO DISCOVER</div>
+  <div class="hero-bottom">WELCOME TO OUR ARCHIVES</div>
 </section>
 
 <div class="quicknav">
-  <a href="#about"><small>01 / ABOUT</small>団体について</a>
-  <a href="#activity"><small>02 / ACTIVITY</small>活動内容</a>
-  <a href="#contact"><small>03 / CONTACT</small>接続</a>
+  <a href="#about"><small>CHAPTER I</small><strong>団体について</strong></a>
+  <a href="#activity"><small>CHAPTER II</small><strong>活動内容</strong></a>
+  <a href="#contact"><small>CHAPTER III</small><strong>接続</strong></a>
 </div>
 
 <main>
   <section class="section" id="about">
-    <div class="section-head"><span class="en">ABOUT THE ORGANIZATION</span><h2>この団体について</h2></div>
+    <div class="section-head">
+      <div><span class="en">CHAPTER I · THE SOCIETY</span><h2>この団体について</h2></div>
+    </div>
     <div class="panel">
-      <p class="lead">使用済みパンツ愛護団体は、<br><span class="accent">役目を終えたパンツという存在に、必要以上に真剣になる</span>ための団体です。</p>
+      <p class="lead">
+        使用済みパンツ愛護団体は、<br>
+        <span class="accent">役目を終えたパンツという存在に、必要以上に真剣になる</span>ための団体です。
+      </p>
       <p>それは衣類全般の話ではありません。あくまで、パンツ。パンツという存在そのものについて考えます。</p>
-      <button onclick="toggle('about-more',this)" aria-expanded="false">考えをひらく ＋</button>
+      <button onclick="toggle('about-more',this)" aria-expanded="false">記録を読む　＋</button>
       <div id="about-more" class="hidden">
         <p>洗われ、干され、たたまれ、そして使われなくなったパンツ。</p>
         <p>そこに価値があるかどうかは問題ではありません。ただ、パンツであったという事実を雑に扱わないための団体です。</p>
@@ -163,44 +353,75 @@ footer strong{display:block;margin-bottom:6px;font-size:14px;font-weight:600;col
   </section>
 
   <section class="section" id="activity">
-    <div class="section-head"><span class="en">OUR ACTIVITIES</span><h2>活動内容</h2></div>
-    <div class="two-col">
-      <div class="mini-card"><span class="num">01 / THINK</span><b>概念について考える</b>使用済みパンツという概念について考えます。</div>
-      <div class="mini-card"><span class="num">02 / RESPECT</span><b>価値を決めつけない</b>パンツの価値を一方的に決めつけません。</div>
-      <div class="mini-card"><span class="num">03 / SINCERITY</span><b>必要以上に誠実に</b>パンツに対して、必要以上に誠実でいます。</div>
-      <div class="mini-card"><span class="num">04 / POLICY</span><b>団体としての方針</b>活動の姿勢を大切にしています。</div>
+    <div class="section-head">
+      <div><span class="en">CHAPTER II · OUR ACTIVITIES</span><h2>活動内容</h2></div>
     </div>
-    <div class="panel" style="margin-top:20px">
-      <button onclick="toggle('activity-more',this)" aria-expanded="false">活動方針の補足を見る ＋</button>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <span class="num">RECORD No. 001 / THINK</span>
+        <b>概念について考える</b>
+        使用済みパンツという概念について考えます。
+      </div>
+      <div class="mini-card">
+        <span class="num">RECORD No. 002 / RESPECT</span>
+        <b>価値を決めつけない</b>
+        パンツの価値を一方的に決めつけません。
+      </div>
+      <div class="mini-card">
+        <span class="num">RECORD No. 003 / SINCERITY</span>
+        <b>必要以上に誠実に</b>
+        パンツに対して、必要以上に誠実でいます。
+      </div>
+      <div class="mini-card">
+        <span class="num">RECORD No. 004 / POLICY</span>
+        <b>団体としての方針</b>
+        活動の姿勢を大切にしています。
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:35px">
+      <p class="lead">当団体の基本方針</p>
+      <p>パンツという存在に対して、真剣に、そして誠実に向き合うこと。</p>
+      <button onclick="toggle('activity-more',this)" aria-expanded="false">詳細資料をひらく　＋</button>
       <div id="activity-more" class="hidden">
         <p>この団体は、パンツを集めたり、売ったり、配ったりはしません。</p>
         <p>使用済みパンツという存在を、雑に消費しない姿勢そのものが活動です。</p>
       </div>
-      <div class="notice">本団体は、使用済みパンツの収集・販売・配布を行うものではありません。</div>
+      <div class="notice">
+        <strong>NOTICE / お知らせ</strong><br>
+        本団体は、使用済みパンツの収集・販売・配布を行うものではありません。
+      </div>
     </div>
   </section>
 
   <section class="section" id="contact">
     <div class="contact">
-      <div class="section-head"><span class="en">GET IN TOUCH</span><h2>接続</h2></div>
+      <div class="section-head">
+        <div><span class="en">CHAPTER III · CORRESPONDENCE</span><h2>接続</h2></div>
+      </div>
+      <div class="seal">OFFICIAL<br>SEAL<br>2026</div>
       <p>使用済みパンツ愛護団体 公式LINE</p>
-      <a class="line-button" href="https://lin.ee/TdJMR8t" target="_blank" rel="noopener noreferrer">公式LINEをひらく ↗</a>
+      <a class="line-button" href="https://lin.ee/TdJMR8t" target="_blank" rel="noopener noreferrer">公式LINEをひらく　↗</a>
     </div>
   </section>
 </main>
 
 <footer>
+  <div class="footer-top">❦ ───────── ✦ ───────── ❦</div>
   <strong>使用済みパンツ愛護団体</strong>
-  © 使用済みパンツ愛護団体 / Fictional Organization
+  ALREADY USED PANTS PRESERVATION SOCIETY<br>
+  © 2026 · ALL RIGHTS RESERVED · FICTIONAL ORGANIZATION
 </footer>
+
 <script>
 function toggle(id,button){
   const target=document.getElementById(id);
   const isHidden=target.classList.toggle("hidden");
   button.setAttribute("aria-expanded",String(!isHidden));
   button.textContent=isHidden
-    ? (id==="about-more"?"考えをひらく ＋":"活動方針の補足を見る ＋")
-    : "閉じる −";
+    ? (id==="about-more"?"記録を読む　＋":"詳細資料をひらく　＋")
+    : "閉じる　−";
 }
 </script>
 </body>

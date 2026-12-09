@@ -1,236 +1,497 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>使用済みパンツ愛護団体</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用済みパンツ愛護団体｜公式サイト</title>
 <style>
-:root{
-  --bg:#050505;
-  --fg:#ffffff;
-  --sub:#cfcfcf;
-  --accent1:#00f0ff;
-  --accent2:#ff00c8;
+:root {
+  --paper:#f7f2df;
+  --ink:#252d45;
+  --blue:#54b8df;
+  --deep:#236b9a;
+  --red:#ef7569;
+  --yellow:#f5cb55;
+  --white:#fffdf5;
 }
-
-*{
-  box-sizing:border-box;
-  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
-
-body{
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
   margin:0;
-  color:var(--fg);
-  background:
-    radial-gradient(circle at 20% 20%, rgba(0,240,255,0.15), transparent 40%),
-    radial-gradient(circle at 80% 70%, rgba(255,0,200,0.18), transparent 45%),
-    #050505;
-  overflow-x:hidden;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  line-height:1.8;
 }
-
-/* ===== ヒーロー ===== */
-header{
-  min-height:100vh;
+a {color:inherit}
+.topbar {
+  height:42px;
+  background:var(--ink);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  letter-spacing:.2em;
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,253,245,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(37,45,69,.12);
+}
+.nav {
+  max-width:1160px;
+  margin:auto;
+  padding:12px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand {
+  font-weight:900;
+  letter-spacing:.06em;
+  text-decoration:none;
+  font-size:15px;
+  line-height:1.25;
+}
+.brand small {
+  display:block;
+  font-size:9px;
+  letter-spacing:.22em;
+  color:var(--deep);
+  margin-top:4px;
+}
+nav {
+  display:flex;
+  gap:25px;
+  align-items:center;
+}
+nav a {
+  text-decoration:none;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+nav a:hover {color:var(--deep)}
+.hero {
+  min-height:650px;
+  position:relative;
+  overflow:hidden;
   display:grid;
   place-items:center;
-  position:relative;
   text-align:center;
+  padding:90px 22px 115px;
+  background:linear-gradient(135deg,#bce8f2 0%,#e4f2dc 55%,#f9e6a8 100%);
 }
-
-header::before{
+.hero:before,.hero:after {
   content:"";
   position:absolute;
-  inset:0;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255,255,255,0.04),
-      rgba(255,255,255,0.04) 1px,
-      transparent 1px,
-      transparent 4px
-    );
-  mix-blend-mode:overlay;
-  opacity:0.6;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,.55);
 }
-
-header h1{
-  font-size:clamp(3rem,7vw,5rem);
-  letter-spacing:0.35em;
-  font-weight:700;
-  background:linear-gradient(90deg,var(--accent1),var(--accent2));
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
+.hero:before {
+  width:560px;height:560px;
+  left:-170px;top:-180px;
 }
-
-header p{
-  margin-top:24px;
-  color:var(--sub);
-  letter-spacing:0.2em;
+.hero:after {
+  width:420px;height:420px;
+  right:-120px;bottom:-180px;
 }
-
-.scroll{
+.sun {
   position:absolute;
-  bottom:24px;
-  font-size:0.8rem;
-  opacity:0.6;
+  width:125px;height:125px;
+  border-radius:50%;
+  background:var(--yellow);
+  right:13%;top:13%;
+  box-shadow:0 0 0 18px rgba(255,255,255,.22);
 }
-
-/* ===== メイン ===== */
-main{
-  max-width:1100px;
-  margin:auto;
-  padding:140px 24px;
-}
-
-.section{
-  margin-bottom:180px;
-}
-
-.section h2{
-  font-size:2.2rem;
-  margin-bottom:48px;
-  letter-spacing:0.25em;
+.hero-inner {
   position:relative;
+  z-index:2;
+  max-width:900px;
 }
-
-.section h2::after{
+.eyebrow {
+  font-size:11px;
+  letter-spacing:.32em;
+  font-weight:900;
+  color:var(--deep);
+}
+.hero h1 {
+  font-size:clamp(42px,8vw,88px);
+  line-height:1.12;
+  letter-spacing:.04em;
+  margin:22px 0 18px;
+  font-weight:1000;
+  text-shadow:3px 4px 0 rgba(255,255,255,.8);
+}
+.hero h1 span {
+  display:inline-block;
+  background:var(--white);
+  padding:5px 18px 12px;
+  box-shadow:8px 8px 0 var(--red);
+  transform:rotate(-1.5deg);
+}
+.tagline {
+  font-size:clamp(15px,2vw,20px);
+  font-weight:800;
+  letter-spacing:.12em;
+}
+.hero-note {
+  display:inline-block;
+  margin-top:28px;
+  padding:9px 22px;
+  border:2px solid var(--ink);
+  border-radius:999px;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.14em;
+  background:var(--white);
+}
+.scroll {
+  position:absolute;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:10px;
+  letter-spacing:.25em;
+  font-weight:900;
+}
+.scroll:after {
   content:"";
   display:block;
-  width:120px;
-  height:3px;
-  margin-top:18px;
-  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  height:32px;
+  width:1px;
+  background:var(--ink);
+  margin:8px auto 0;
 }
-
-/* ===== カード ===== */
-.card{
-  background:
-    linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02));
-  border-radius:18px;
-  padding:56px;
-  box-shadow:
-    0 40px 80px rgba(0,0,0,0.6),
-    inset 0 0 0 1px rgba(255,255,255,0.15);
+.quicknav {
+  max-width:1000px;
+  margin:-34px auto 0;
+  position:relative;
+  z-index:3;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
 }
-
-.card p,
-.card li{
-  line-height:2.1;
-  letter-spacing:0.06em;
-  color:var(--sub);
-}
-
-ul{
-  padding-left:1.4em;
-}
-
-/* ===== ボタン ===== */
-button{
-  margin-top:36px;
-  padding:16px 40px;
-  border:none;
-  border-radius:999px;
-  background:linear-gradient(90deg,var(--accent1),var(--accent2));
-  color:#000;
-  font-weight:700;
-  letter-spacing:0.2em;
-  cursor:pointer;
-  transition:transform 0.2s, box-shadow 0.2s;
-}
-
-button:hover{
-  transform:translateY(-3px);
-  box-shadow:0 20px 40px rgba(0,240,255,0.4);
-}
-
-.hidden{
-  display:none;
-  margin-top:40px;
-}
-
-/* ===== フッター ===== */
-footer{
-  padding:100px 20px;
+.quicknav a {
+  background:var(--white);
+  border:2px solid var(--ink);
+  border-radius:13px;
+  padding:17px 12px;
   text-align:center;
-  font-size:0.8rem;
-  color:#aaa;
-  letter-spacing:0.18em;
+  text-decoration:none;
+  font-weight:900;
+  font-size:13px;
+  box-shadow:4px 5px 0 var(--ink);
+  transition:.2s;
+}
+.quicknav a:hover {
+  transform:translateY(-4px);
+  box-shadow:4px 9px 0 var(--ink);
+}
+.quicknav small {
+  display:block;
+  color:var(--deep);
+  font-size:9px;
+  letter-spacing:.2em;
+}
+main {
+  max-width:1080px;
+  margin:auto;
+  padding:105px 24px 70px;
+}
+.section {
+  margin:0 0 115px;
+  scroll-margin-top:100px;
+}
+.section-head {
+  text-align:center;
+  margin-bottom:38px;
+}
+.section-head .en {
+  display:block;
+  color:var(--deep);
+  font-size:10px;
+  letter-spacing:.32em;
+  font-weight:900;
+}
+.section-head h2 {
+  font-size:clamp(26px,4vw,40px);
+  margin:5px 0 0;
+  letter-spacing:.08em;
+}
+.section-head h2:after {
+  content:"";
+  display:block;
+  width:62px;
+  height:5px;
+  border-radius:5px;
+  background:var(--red);
+  margin:15px auto 0;
+}
+.panel {
+  background:var(--white);
+  border:2px solid var(--ink);
+  border-radius:18px;
+  padding:clamp(25px,5vw,55px);
+  box-shadow:8px 9px 0 rgba(37,45,69,.13);
+}
+.panel p {margin:0 0 18px}
+.panel p:last-child {margin-bottom:0}
+.lead {
+  font-size:clamp(17px,2.5vw,22px);
+  font-weight:900;
+  line-height:1.9;
+}
+.accent {color:var(--deep)}
+.two-col {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.mini-card {
+  padding:25px;
+  border-radius:15px;
+  border:2px solid var(--ink);
+  background:white;
+  min-height:150px;
+}
+.mini-card:nth-child(1) {background:#e4f4fa}
+.mini-card:nth-child(2) {background:#fff0dc}
+.mini-card:nth-child(3) {background:#e8f1df}
+.mini-card:nth-child(4) {background:#fbe6e3}
+.mini-card b {
+  display:block;
+  font-size:17px;
+  margin-bottom:8px;
+}
+.num {
+  font-size:11px;
+  color:var(--deep);
+  font-weight:900;
+  letter-spacing:.2em;
+}
+button,.line-button {
+  display:inline-block;
+  border:2px solid var(--ink);
+  border-radius:999px;
+  background:var(--yellow);
+  color:var(--ink);
+  padding:12px 25px;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-decoration:none;
+  cursor:pointer;
+  box-shadow:4px 4px 0 var(--ink);
+  transition:.2s;
+  margin-top:20px;
+}
+button:hover,.line-button:hover {
+  transform:translate(2px,2px);
+  box-shadow:2px 2px 0 var(--ink);
+}
+.hidden {
+  display:none;
+  margin-top:22px;
+  padding:20px;
+  background:#f1f7ed;
+  border-radius:12px;
+}
+.notice {
+  margin-top:25px;
+  padding:16px 20px;
+  border-left:5px solid var(--red);
+  background:#fff4e8;
+  font-size:13px;
+  font-weight:700;
+}
+.contact {
+  text-align:center;
+  background:var(--ink);
+  color:white;
+  border-radius:20px;
+  padding:45px 25px;
+}
+.contact .section-head h2 {color:white}
+.contact .section-head .en {color:#a8dff1}
+.contact .section-head h2:after {background:var(--yellow)}
+.contact p {color:#e6e8ee}
+.contact .line-button {background:#bce8a9}
+footer {
+  text-align:center;
+  background:#e8e1cb;
+  padding:35px 20px;
+  font-size:11px;
+  letter-spacing:.08em;
+  color:#596078;
+}
+footer strong {
+  display:block;
+  font-size:14px;
+  color:var(--ink);
+  margin-bottom:6px;
+}
+@media(max-width:700px) {
+  .nav {padding:10px 15px}
+  .brand {font-size:12px}
+  nav {gap:12px}
+  nav a {font-size:10px}
+  .hero {min-height:590px}
+  .sun {width:85px;height:85px;right:7%;top:10%}
+  .quicknav {gap:8px;padding:0 12px}
+  .quicknav a {font-size:11px;padding:13px 5px}
+  main {padding:80px 16px 45px}
+  .section {margin-bottom:85px}
+  .two-col {grid-template-columns:1fr}
+  .panel {box-shadow:5px 6px 0 rgba(37,45,69,.13)}
+}
+@media(max-width:390px) {
+  nav {gap:8px}
+  nav a {font-size:9px}
+  .brand {font-size:11px}
 }
 </style>
 </head>
-
 <body>
 
+<div class="topbar">
+THE OFFICIAL WEBSITE OF A VERY SERIOUS ORGANIZATION
+</div>
+
 <header>
-  <div>
-    <h1>使用済みパンツ<br>愛護団体</h1>
-    <p>それは衣類ではない。パンツだ。</p>
+  <div class="nav">
+    <a class="brand" href="#top">
+      使用済みパンツ愛護団体
+      <small>ALREADY USED PANTS PRESERVATION SOCIETY</small>
+    </a>
+    <nav aria-label="メインメニュー">
+      <a href="#about">ABOUT</a>
+      <a href="#activity">ACTIVITY</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
   </div>
-  <div class="scroll">▼ scroll ▼</div>
 </header>
+
+<section class="hero" id="top">
+  <div class="sun"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">A SMALL STEP FOR PANTS. A BIG IDEA FOR PANTS.</div>
+    <h1><span>使用済みパンツ<br>愛護団体</span></h1>
+    <p class="tagline">それは衣類ではない。パンツだ。</p>
+    <div class="hero-note">OFFICIAL SITE ／ EST. 2026</div>
+  </div>
+  <div class="scroll">SCROLL TO DISCOVER</div>
+</section>
+
+<div class="quicknav">
+  <a href="#about"><small>01 / ABOUT</small>団体について</a>
+  <a href="#activity"><small>02 / ACTIVITY</small>活動内容</a>
+  <a href="#contact"><small>03 / CONTACT</small>接続</a>
+</div>
 
 <main>
 
-<section class="section">
-  <h2>この団体について</h2>
-  <div class="card">
-    <p>
-      使用済みパンツ愛護団体は、  
-      役目を終えたパンツという存在に、  
-      必要以上に真剣になるための団体です。
+<section class="section" id="about">
+  <div class="section-head">
+    <span class="en">ABOUT THE ORGANIZATION</span>
+    <h2>この団体について</h2>
+  </div>
+
+  <div class="panel">
+    <p class="lead">
+      使用済みパンツ愛護団体は、<br>
+      <span class="accent">役目を終えたパンツという存在に、必要以上に真剣になる</span>
+      ための団体です。
     </p>
     <p>
-      それは衣類全般の話ではありません。  
-      あくまで、パンツ。  
-      パンツという存在そのものについて考えます。
+      それは衣類全般の話ではありません。
+      あくまで、パンツ。パンツという存在そのものについて考えます。
     </p>
 
-    <button onclick="toggle('about')">考えをひらく</button>
-    <div id="about" class="hidden">
+    <button onclick="toggle('about-more',this)" aria-expanded="false">
+      考えをひらく ＋
+    </button>
+
+    <div id="about-more" class="hidden">
+      <p>洗われ、干され、たたまれ、そして使われなくなったパンツ。</p>
       <p>
-        洗われ、干され、たたまれ、  
-        そして使われなくなったパンツ。
-      </p>
-      <p>
-        そこに価値があるかどうかは問題ではありません。  
-        ただ、パンツであったという事実を  
-        雑に扱わないための団体です。
+        そこに価値があるかどうかは問題ではありません。
+        ただ、パンツであったという事実を雑に扱わないための団体です。
       </p>
     </div>
   </div>
 </section>
 
-<section class="section">
-  <h2>活動内容</h2>
-  <div class="card">
-    <ul>
-      <li>使用済みパンツという概念について考える</li>
-      <li>パンツの価値を一方的に決めつけない</li>
-      <li>パンツに対して、必要以上に誠実でいる</li>
-    </ul>
+<section class="section" id="activity">
+  <div class="section-head">
+    <span class="en">OUR ACTIVITIES</span>
+    <h2>活動内容</h2>
+  </div>
 
-    <button onclick="toggle('activity')">補足を見る</button>
-    <div id="activity" class="hidden">
+  <div class="two-col">
+    <div class="mini-card">
+      <span class="num">01 / THINK</span>
+      <b>概念について考える</b>
+      使用済みパンツという概念について考えます。
+    </div>
+
+    <div class="mini-card">
+      <span class="num">02 / RESPECT</span>
+      <b>価値を決めつけない</b>
+      パンツの価値を一方的に決めつけません。
+    </div>
+
+    <div class="mini-card">
+      <span class="num">03 / SINCERITY</span>
+      <b>必要以上に誠実に</b>
+      パンツに対して、必要以上に誠実でいます。
+    </div>
+
+    <div class="mini-card">
+      <span class="num">04 / POLICY</span>
+      <b>団体としての方針</b>
+      活動の姿勢を大切にしています。
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:20px">
+    <button onclick="toggle('activity-more',this)" aria-expanded="false">
+      活動方針の補足を見る ＋
+    </button>
+
+    <div id="activity-more" class="hidden">
+      <p>この団体は、パンツを集めたり、売ったり、配ったりはしません。</p>
       <p>
-        この団体は、  
-        パンツを集めたり、売ったり、配ったりはしません。
+        使用済みパンツという存在を、雑に消費しない姿勢そのものが活動です。
       </p>
-      <p>
-        使用済みパンツという存在を、  
-        雑に消費しない姿勢そのものが活動です。
-      </p>
+    </div>
+
+    <div class="notice">
+      本団体は、使用済みパンツの収集・販売・配布を行うものではありません。
     </div>
   </div>
 </section>
 
-<section class="section">
-  <h2>接続</h2>
-  <div class="card">
-    <p>公式LINE</p>
-    <a href="https://lin.ee/TdJMR8t" target="_blank">
-      <button>リンクを開く</button>
+<section class="section" id="contact">
+  <div class="contact">
+    <div class="section-head">
+      <span class="en">GET IN TOUCH</span>
+      <h2>接続</h2>
+    </div>
+
+    <p>使用済みパンツ愛護団体 公式LINE</p>
+
+    <a class="line-button"
+       href="https://lin.ee/TdJMR8t"
+       target="_blank"
+       rel="noopener noreferrer">
+      公式LINEをひらく ↗
     </a>
   </div>
 </section>
@@ -238,12 +499,20 @@ footer{
 </main>
 
 <footer>
+  <strong>使用済みパンツ愛護団体</strong>
   © 使用済みパンツ愛護団体 / Fictional Organization
 </footer>
 
 <script>
-function toggle(id){
-  document.getElementById(id).classList.toggle("hidden");
+function toggle(id,button) {
+  const target = document.getElementById(id);
+  const isHidden = target.classList.toggle("hidden");
+
+  button.setAttribute("aria-expanded",String(!isHidden));
+
+  button.textContent = isHidden
+    ? (id === "about-more" ? "考えをひらく ＋" : "活動方針の補足を見る ＋")
+    : "閉じる −";
 }
 </script>
 

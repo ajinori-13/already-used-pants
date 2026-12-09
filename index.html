@@ -4,297 +4,644 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#e9dfc9">
-<title>使用済みパンツ愛護団体｜公式サイト</title>
+<meta name="theme-color" content="#263629">
+<title>使用済みパンツ愛護団体｜公認記録庫</title>
+<meta name="description" content="使用済みパンツ愛護団体の公式記録庫。パンツの尊厳と未来について、必要以上に真剣に考える団体です。">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 :root{
   --paper:#e9dfc9;
-  --light:#f7f0df;
-  --dark:#292d24;
-  --green:#354638;
-  --green2:#52634a;
-  --wine:#783c3b;
-  --gold:#a48750;
-  --line:#b9a982;
-  --muted:#77705e;
+  --paper2:#f4ecd9;
+  --ink:#292b23;
+  --green:#293b2e;
+  --green2:#3d503e;
+  --red:#783b37;
+  --gold:#aa8b51;
+  --line:rgba(52,48,35,.3);
 }
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;color:var(--dark);background:var(--paper);
-  font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;
-  line-height:1.9;letter-spacing:.035em;overflow-x:hidden;
-  background-image:
-    radial-gradient(rgba(90,70,40,.10) .6px,transparent .6px),
-    linear-gradient(90deg,transparent 49.8%,rgba(100,80,50,.025) 50%,transparent 50.2%);
-  background-size:6px 6px,100% 100%;
+  margin:0;
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.35),transparent 40%),
+    repeating-linear-gradient(0deg,rgba(80,60,30,.025) 0px,rgba(80,60,30,.025) 1px,transparent 2px,transparent 5px),
+    var(--paper);
+  font-family:"Noto Sans JP",sans-serif;
+  line-height:1.9;
+  overflow-x:hidden;
 }
 a{color:inherit}
+button{font:inherit}
+
+/* INTRO */
+.intro{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  color:#eee2c7;
+  background:
+    radial-gradient(circle at center,#394a38 0%,#1c2a20 55%,#101a14 100%);
+  overflow:hidden;
+  transition:opacity 1s ease,visibility 1s ease;
+}
+.intro.hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.intro:before,.intro:after{
+  content:"";
+  position:absolute;
+  width:min(90vw,750px);
+  height:min(90vw,750px);
+  border:1px solid rgba(190,160,100,.35);
+  border-radius:50%;
+  animation:rotate 35s linear infinite;
+}
+.intro:after{
+  width:min(72vw,580px);
+  height:min(72vw,580px);
+  border-style:dashed;
+  animation:rotate 55s linear infinite reverse;
+}
+.intro-content{
+  position:relative;
+  z-index:2;
+  padding:25px;
+  width:min(700px,95%);
+}
+.intro-kicker{
+  font-family:"Cinzel",serif;
+  font-size:11px;
+  letter-spacing:.35em;
+  opacity:0;
+  animation:appear .8s .3s forwards;
+}
+.intro-symbol{
+  font-size:65px;
+  line-height:1.4;
+  color:var(--gold);
+  margin:12px 0;
+  opacity:0;
+  animation:appear 1s .7s forwards,glow 3s 1.7s infinite;
+}
+.intro h1{
+  font-family:"Noto Sans JP",sans-serif;
+  font-size:clamp(27px,7vw,54px);
+  line-height:1.5;
+  letter-spacing:.12em;
+  margin:10px 0;
+  opacity:0;
+  animation:rise 1s 1.2s forwards;
+}
+.intro-sub{
+  font-family:"Cinzel",serif;
+  font-size:clamp(9px,2vw,13px);
+  letter-spacing:.18em;
+  opacity:0;
+  animation:appear 1s 1.8s forwards;
+}
+.intro-stamp{
+  display:inline-block;
+  margin-top:35px;
+  padding:12px 25px;
+  border:3px double #c6a45f;
+  color:#d7b873;
+  font-weight:900;
+  letter-spacing:.2em;
+  transform:rotate(-12deg) scale(3);
+  opacity:0;
+  animation:stamp .55s 2.5s cubic-bezier(.2,1.8,.4,1) forwards;
+}
+.intro-bottom{
+  margin-top:45px;
+  font-size:10px;
+  letter-spacing:.25em;
+  opacity:0;
+  animation:appear 1s 3.1s forwards;
+}
+.intro-line{
+  position:absolute;
+  top:0;bottom:0;
+  width:1px;
+  background:linear-gradient(transparent,var(--gold),transparent);
+  opacity:.4;
+}
+.intro-line.left{left:8%}
+.intro-line.right{right:8%}
+
+@keyframes appear{to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes stamp{
+  0%{opacity:0;transform:rotate(-12deg) scale(3)}
+  75%{opacity:1;transform:rotate(-12deg) scale(.9)}
+  100%{opacity:1;transform:rotate(-12deg) scale(1)}
+}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes glow{50%{text-shadow:0 0 25px rgba(210,180,110,.7)}}
+
+/* COMMON */
 .topbar{
-  padding:7px 12px;background:var(--wine);color:#f4e9d1;
-  text-align:center;font-family:Georgia,serif;font-size:10px;
-  letter-spacing:.28em;border-bottom:3px double #c4aa78;
+  background:var(--red);
+  color:#f4e9d0;
+  text-align:center;
+  padding:7px 12px;
+  font-family:"Cinzel",serif;
+  font-size:10px;
+  letter-spacing:.2em;
+  border-bottom:3px double var(--gold);
 }
 header{
-  position:sticky;top:0;z-index:30;background:rgba(233,223,201,.96);
-  border-bottom:3px double var(--line);backdrop-filter:blur(8px);
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(233,223,201,.96);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--gold);
 }
 .nav{
-  max-width:1200px;margin:auto;padding:12px 25px;
-  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  max-width:1200px;
+  margin:auto;
+  padding:12px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
 }
 .brand{
-  text-decoration:none;color:var(--green);font-size:16px;
-  font-weight:bold;letter-spacing:.1em;line-height:1.3;
+  text-decoration:none;
+  font-weight:900;
+  font-size:14px;
+  line-height:1.4;
 }
 .brand small{
-  display:block;margin-top:4px;font:9px Georgia,serif;
-  letter-spacing:.18em;color:var(--muted);
+  display:block;
+  font-family:"Cinzel",serif;
+  font-size:8px;
+  letter-spacing:.12em;
+  color:var(--red);
 }
-nav{display:flex;gap:24px}
+nav{display:flex;gap:23px}
 nav a{
-  text-decoration:none;font:11px Georgia,serif;
-  letter-spacing:.18em;color:var(--green);
+  text-decoration:none;
+  font-family:"Cinzel",serif;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1em;
+  transition:.2s;
 }
-nav a:hover{color:var(--wine)}
+nav a:hover{color:var(--red)}
+
 .hero{
-  position:relative;overflow:hidden;padding:65px 22px 75px;
+  position:relative;
+  min-height:690px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  padding:90px 20px 115px;
+  color:#eee3ca;
+  text-align:center;
   background:
-    linear-gradient(rgba(39,55,43,.88),rgba(39,55,43,.92)),
-    repeating-linear-gradient(45deg,#425342 0,#425342 2px,#394a3b 2px,#394a3b 5px);
-  color:var(--light);text-align:center;
+    radial-gradient(ellipse at center,#405342 0%,#2c3d30 50%,#1c2a20 100%);
+  border-bottom:8px double var(--gold);
 }
 .hero:before{
-  content:"";position:absolute;inset:14px;
-  border:1px solid #bda575;pointer-events:none;
+  content:"";
+  position:absolute;
+  inset:18px;
+  border:1px solid rgba(192,160,100,.55);
+  pointer-events:none;
 }
 .hero:after{
-  content:"";position:absolute;inset:21px;
-  border:1px solid rgba(189,165,117,.45);pointer-events:none;
+  content:"";
+  position:absolute;
+  inset:28px;
+  border:1px dashed rgba(192,160,100,.3);
+  pointer-events:none;
 }
-.corner{
-  position:absolute;color:#c6ad7a;font-size:34px;line-height:1;
+.hero-inner{position:relative;z-index:2;max-width:900px}
+.hero-corner{
+  position:absolute;
+  color:var(--gold);
+  font-size:48px;
+  opacity:.65;
 }
-.c1{top:25px;left:29px}.c2{top:25px;right:29px;transform:scaleX(-1)}
-.c3{bottom:25px;left:29px;transform:scaleY(-1)}
-.c4{bottom:25px;right:29px;transform:scale(-1)}
-.hero-inner{position:relative;z-index:2;max-width:900px;margin:auto}
+.hero-corner.one{top:35px;left:45px}
+.hero-corner.two{top:35px;right:45px}
+.hero-corner.three{bottom:35px;left:45px}
+.hero-corner.four{bottom:35px;right:45px}
 .hero-kicker{
-  font:11px Georgia,serif;letter-spacing:.32em;color:#d7c49b;
+  font-family:"Cinzel",serif;
+  font-size:11px;
+  letter-spacing:.35em;
+  color:#d2b878;
 }
 .hero h1{
-  margin:20px 0 10px;font-size:clamp(37px,7vw,75px);
-  font-weight:500;line-height:1.45;letter-spacing:.13em;
-  text-shadow:2px 3px 0 #17251b;
+  font-size:clamp(42px,8vw,86px);
+  line-height:1.4;
+  letter-spacing:.12em;
+  margin:30px 0 15px;
+  text-shadow:3px 4px 0 rgba(0,0,0,.3);
 }
-.hero h1 span{
-  display:inline-block;padding:8px 25px 14px;
-  border-top:1px solid #bda575;border-bottom:1px solid #bda575;
+.hero h1 span{display:block}
+.hero-en{
+  font-family:"Cinzel",serif;
+  font-size:clamp(10px,2vw,15px);
+  letter-spacing:.19em;
+  color:#cdb77f;
 }
-.hero-sub{
-  margin:16px auto 0;font-size:14px;letter-spacing:.17em;color:#e7ddc9;
+.hero-tagline{
+  margin:28px 0;
+  font-size:16px;
+  letter-spacing:.15em;
 }
-.hero-divider{margin:20px auto;color:#c8ad77;font-size:21px}
-.hero-stamp{
-  display:inline-block;margin-top:20px;padding:8px 17px;
-  border:2px solid #bda575;color:#e6d4ad;
-  font:10px Georgia,serif;letter-spacing:.2em;
-  transform:rotate(-2deg);
+.hero-tagline strong{color:#e4c982}
+.hero-seal{
+  position:absolute;
+  right:7%;
+  bottom:100px;
+  width:120px;
+  height:120px;
+  border:4px double #b99b5c;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#d4b66f;
+  font-size:14px;
+  line-height:1.4;
+  transform:rotate(13deg);
+  opacity:.8;
 }
-.hero-side{
-  position:absolute;top:50%;font:10px Georgia,serif;
-  letter-spacing:.25em;color:#c6ad7a;writing-mode:vertical-rl;
+.hero-seal span{font-size:27px}
+.vertical-note{
+  position:absolute;
+  top:50%;
+  writing-mode:vertical-rl;
+  font-family:"Cinzel",serif;
+  font-size:9px;
+  letter-spacing:.2em;
+  color:#c7b27d;
 }
-.hero-side.left{left:38px;transform:translateY(-50%) rotate(180deg)}
-.hero-side.right{right:38px;transform:translateY(-50%)}
-.hero-bottom{
-  position:relative;z-index:2;margin:40px auto 0;
-  display:flex;justify-content:center;align-items:center;gap:16px;
-  color:#c6ad7a;font:9px Georgia,serif;letter-spacing:.22em;
+.vertical-note.left{left:5%}
+.vertical-note.right{right:5%}
+.scroll{
+  position:absolute;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  font-family:"Cinzel",serif;
+  font-size:10px;
+  letter-spacing:.25em;
+  color:#d7c18a;
 }
-.hero-bottom:before,.hero-bottom:after{
-  content:"";height:1px;width:55px;background:#a78e5e;
+.scroll:after{
+  content:"";
+  display:block;
+  height:35px;
+  width:1px;
+  background:var(--gold);
+  margin:8px auto 0;
+  animation:scrollline 1.5s infinite;
 }
+@keyframes scrollline{50%{transform:scaleY(.4);transform-origin:top}}
+
 .quicknav{
-  max-width:1100px;margin:-1px auto 0;padding:0 20px;
-  display:grid;grid-template-columns:repeat(3,1fr);
-  position:relative;z-index:3;
+  position:relative;
+  z-index:5;
+  max-width:1000px;
+  margin:-32px auto 0;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
 }
 .quicknav a{
-  text-align:center;text-decoration:none;padding:17px 8px;
-  background:var(--light);border:1px solid var(--line);
-  border-right:0;transition:.2s;
+  background:var(--paper2);
+  border:3px double var(--gold);
+  padding:17px 10px;
+  text-align:center;
+  text-decoration:none;
+  font-weight:900;
+  box-shadow:5px 5px 0 rgba(40,40,30,.2);
+  transition:.25s;
 }
-.quicknav a:last-child{border-right:1px solid var(--line)}
-.quicknav a:hover{background:#ded2b8;color:var(--wine)}
+.quicknav a:hover{transform:translateY(-5px) rotate(-1deg)}
 .quicknav small{
-  display:block;font:10px Georgia,serif;letter-spacing:.2em;
-  color:var(--wine);
+  display:block;
+  font-family:"Cinzel",serif;
+  color:var(--red);
+  font-size:9px;
+  letter-spacing:.2em;
 }
-.quicknav strong{font-size:13px;font-weight:600}
-main{max-width:1150px;margin:auto;padding:85px 25px 70px}
+
+main{max-width:1120px;margin:auto;padding:100px 25px 80px}
 .section{
-  margin-bottom:105px;scroll-margin-top:110px;
+  position:relative;
+  margin-bottom:125px;
+  scroll-margin-top:110px;
 }
 .section-head{
-  display:flex;align-items:center;justify-content:center;
-  gap:18px;margin-bottom:30px;text-align:center;
-}
-.section-head:before,.section-head:after{
-  content:"";height:1px;flex:1;max-width:180px;background:var(--gold);
+  text-align:center;
+  margin-bottom:42px;
 }
 .section-head .en{
-  display:block;font:10px Georgia,serif;
-  letter-spacing:.26em;color:var(--wine);
+  display:block;
+  font-family:"Cinzel",serif;
+  color:var(--red);
+  font-size:11px;
+  letter-spacing:.3em;
 }
 .section-head h2{
-  margin:3px 0 0;font-size:clamp(23px,4vw,34px);
-  font-weight:500;letter-spacing:.13em;color:var(--green);
+  font-size:clamp(27px,4vw,42px);
+  letter-spacing:.12em;
+  margin:5px 0;
+}
+.section-head h2:after{
+  content:"❧　❧　❧";
+  display:block;
+  color:var(--gold);
+  font-size:19px;
+  letter-spacing:.2em;
+  margin-top:8px;
 }
 .panel{
-  position:relative;background:var(--light);
-  border:1px solid var(--line);padding:clamp(25px,5vw,48px);
-  box-shadow:4px 5px 0 rgba(65,54,35,.10);
+  position:relative;
+  background:rgba(248,241,224,.78);
+  border:1px solid var(--gold);
+  outline:1px solid rgba(170,139,81,.3);
+  outline-offset:6px;
+  padding:clamp(25px,5vw,55px);
+  box-shadow:8px 10px 0 rgba(50,40,25,.1);
 }
 .panel:before{
-  content:"";position:absolute;inset:7px;
-  border:1px solid rgba(164,135,80,.35);pointer-events:none;
+  content:"ARCHIVE DOCUMENT";
+  position:absolute;
+  top:-13px;
+  right:20px;
+  background:var(--red);
+  color:#f3e8cf;
+  font-family:"Cinzel",serif;
+  font-size:9px;
+  letter-spacing:.15em;
+  padding:5px 12px;
+  transform:rotate(2deg);
 }
-.panel:after{
-  content:"✦  ARCHIVE No. 01  ✦";
-  position:absolute;right:22px;top:-12px;
-  padding:2px 12px;background:var(--wine);color:#f3e8d1;
-  font:9px Georgia,serif;letter-spacing:.16em;
-}
-.panel p{position:relative;margin:0 0 16px}
-.panel p:last-child{margin-bottom:0}
+.panel p{margin:0 0 18px}
 .lead{
   font-size:clamp(17px,2.5vw,22px);
-  font-weight:bold;line-height:2.05;color:var(--green);
+  font-weight:800;
+  line-height:2;
 }
-.accent{color:var(--wine)}
+.accent{color:var(--red)}
 .two-col{
-  display:grid;grid-template-columns:1fr 1fr;gap:17px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
 }
 .mini-card{
-  position:relative;min-height:165px;padding:24px 24px 22px;
-  background:var(--light);border:1px solid var(--line);
-  box-shadow:3px 4px 0 rgba(65,54,35,.09);
+  position:relative;
+  padding:27px;
+  min-height:190px;
+  background:rgba(248,241,224,.8);
+  border:1px solid var(--gold);
+  box-shadow:5px 6px 0 rgba(50,40,25,.12);
 }
-.mini-card:nth-child(2),.mini-card:nth-child(4){transform:translateY(13px)}
-.mini-card:before{
-  content:"";position:absolute;inset:5px;
-  border:1px solid rgba(164,135,80,.25);pointer-events:none;
-}
-.mini-card:after{
-  content:"";position:absolute;top:-1px;left:20px;
-  width:38px;height:4px;background:var(--wine);
-}
-.mini-card:nth-child(2):after{background:var(--green)}
-.mini-card:nth-child(3):after{background:var(--gold)}
-.mini-card:nth-child(4):after{background:#817b68}
-.num{
-  font:10px Georgia,serif;letter-spacing:.22em;color:var(--wine);
-}
+.mini-card:nth-child(2){transform:rotate(1deg)}
+.mini-card:nth-child(3){transform:rotate(-.7deg)}
+.mini-card:nth-child(4){transform:rotate(.6deg)}
 .mini-card b{
-  display:block;margin:9px 0 6px;font-size:17px;
-  font-weight:600;color:var(--green);
+  display:block;
+  font-size:18px;
+  margin:9px 0;
+}
+.num{
+  font-family:"Cinzel",serif;
+  color:var(--red);
+  font-size:10px;
+  letter-spacing:.18em;
+}
+.card-mark{
+  position:absolute;
+  right:15px;
+  top:10px;
+  font-size:28px;
+  color:rgba(120,59,55,.3);
 }
 .action-list{list-style:none;padding:0}
 .action-list li{
-  border-bottom:1px dashed var(--line);padding:12px 0;
+  border-bottom:1px dashed var(--line);
+  padding:13px 0;
+  font-weight:700;
+}
+.action-list li:before{
+  content:"✦";
+  color:var(--red);
+  margin-right:12px;
 }
 button,.line-button{
-  display:inline-block;margin-top:20px;padding:10px 22px;
-  border:1px solid var(--green);background:var(--green);
-  color:var(--light);font-family:inherit;font-size:12px;
-  letter-spacing:.1em;text-decoration:none;cursor:pointer;
+  display:inline-block;
+  border:2px solid var(--green);
+  background:var(--green);
+  color:#f3e8cf;
+  padding:12px 25px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-decoration:none;
+  cursor:pointer;
+  box-shadow:4px 4px 0 var(--gold);
   transition:.2s;
+  margin-top:15px;
 }
 button:hover,.line-button:hover{
-  background:var(--wine);border-color:var(--wine);
+  transform:translate(2px,2px);
+  box-shadow:2px 2px 0 var(--gold);
 }
-.hidden{
-  display:none;margin-top:20px;padding:20px;
-  background:#e8e1ce;border-left:3px solid var(--gold);
-}
+.hidden{display:none;margin-top:20px}
 .notice{
-  margin-top:25px;padding:15px 19px;
-  border:1px dashed var(--wine);background:#eee4d1;
-  color:#67594a;font-size:12px;
+  margin-top:25px;
+  padding:17px 20px;
+  border:1px dashed var(--red);
+  background:rgba(120,59,55,.07);
+  font-size:13px;
+  font-weight:700;
 }
-.seal{
-  display:inline-flex;width:82px;height:82px;border:2px solid var(--wine);
-  border-radius:50%;align-items:center;justify-content:center;
-  color:var(--wine);font:10px Georgia,serif;letter-spacing:.08em;
-  text-align:center;line-height:1.4;transform:rotate(-12deg);
+.notice strong{color:var(--red)}
+.record{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin:30px 0;
+  padding:15px;
+  border-top:1px solid var(--gold);
+  border-bottom:1px solid var(--gold);
 }
+.record-number{
+  font-family:"Cinzel",serif;
+  color:var(--red);
+  font-size:35px;
+}
+.record small{
+  display:block;
+  font-family:"Cinzel",serif;
+  font-size:9px;
+  letter-spacing:.2em;
+}
+.ticker{
+  overflow:hidden;
+  background:var(--green);
+  color:#e8d9b8;
+  padding:10px 0;
+  border-top:3px double var(--gold);
+  border-bottom:3px double var(--gold);
+  white-space:nowrap;
+}
+.ticker-inner{
+  display:inline-block;
+  padding-left:100%;
+  animation:ticker 28s linear infinite;
+  font-family:"Cinzel",serif;
+  font-size:11px;
+  letter-spacing:.2em;
+}
+@keyframes ticker{to{transform:translateX(-100%)}}
+
 .contact{
-  position:relative;text-align:center;padding:45px 25px;
-  color:var(--light);background:var(--green);
-  border:4px double #bba477;outline:1px solid var(--green);
-  outline-offset:5px;
+  position:relative;
+  padding:55px 25px;
+  text-align:center;
+  color:#eee3ca;
+  background:var(--green);
+  border:6px double var(--gold);
+  outline:1px solid var(--green);
+  outline-offset:6px;
 }
-.contact:before,.contact:after{
-  content:"❧";position:absolute;top:14px;color:#c4aa78;font-size:28px;
-}
-.contact:before{left:20px}
-.contact:after{right:20px;transform:scaleX(-1)}
-.contact .section-head h2{color:var(--light)}
-.contact .section-head .en{color:#d3bd91}
-.contact .section-head:before,.contact .section-head:after{background:#bba477}
-.contact p{color:#e6dcc8}
+.contact .section-head h2{color:#eee3ca}
+.contact .section-head .en{color:#c7ad70}
+.contact .section-head h2:after{color:#c7ad70}
+.contact p{color:#e5d9c0}
 .contact .line-button{
-  background:transparent;border-color:#c6ad7a;color:#f5ead4;
+  background:#e5d6ad;
+  color:var(--green);
+  border-color:#d0b777;
+  box-shadow:4px 4px 0 #151e17;
 }
-.contact .line-button:hover{background:#c6ad7a;color:var(--green)}
-.footer-top{
-  display:flex;align-items:center;justify-content:center;gap:12px;
-  margin-bottom:15px;color:var(--gold);font-size:14px;
+.contact-seal{
+  font-size:45px;
+  color:#c7ad70;
+  margin-bottom:10px;
 }
 footer{
-  margin-top:25px;padding:35px 20px;text-align:center;
-  background:#dcd0b8;border-top:3px double var(--line);
-  color:var(--muted);font-size:10px;letter-spacing:.1em;
+  position:relative;
+  margin-top:30px;
+  padding:45px 20px;
+  text-align:center;
+  background:#d9ccb0;
+  border-top:5px double var(--gold);
+  font-size:11px;
+  letter-spacing:.1em;
 }
 footer strong{
-  display:block;margin-bottom:6px;color:var(--green);
-  font-size:14px;font-weight:600;
+  display:block;
+  font-size:17px;
+  margin-bottom:7px;
 }
+.footer-en{
+  font-family:"Cinzel",serif;
+  color:var(--red);
+  font-size:9px;
+  letter-spacing:.2em;
+}
+.footer-small{margin-top:20px;color:#746b56;font-size:10px}
+
+/* SCROLL REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+.reveal-left{transform:translateX(-35px)}
+.reveal-right{transform:translateX(35px)}
+.reveal-left.show,.reveal-right.show{transform:translateX(0)}
+.stagger > *{transition-delay:var(--delay,0ms)}
+
+/* RESPONSIVE */
 @media(max-width:700px){
-  .nav{padding:10px 13px;gap:8px}
-  .brand{font-size:11px}.brand small{font-size:6px;letter-spacing:.1em}
-  nav{gap:10px}nav a{font-size:9px;letter-spacing:.1em}
-  .hero{padding:75px 18px 60px;min-height:520px}
-  .hero:before{inset:10px}.hero:after{inset:17px}
-  .hero-side{font-size:8px}.hero-side.left{left:22px}.hero-side.right{right:22px}
-  .hero h1{font-size:clamp(35px,8vw,58px)}
-  .hero h1 span{padding:7px 12px 12px}
-  .hero-sub{font-size:12px}
-  .quicknav{padding:0 12px}
-  .quicknav a{padding:13px 4px}
-  .quicknav strong{font-size:11px}
-  .quicknav small{font-size:8px}
-  main{padding:70px 15px 45px}
-  .section{margin-bottom:80px}
-  .section-head{gap:8px}
-  .section-head:before,.section-head:after{max-width:45px}
-  .two-col{grid-template-columns:1fr;gap:13px}
-  .mini-card:nth-child(2),.mini-card:nth-child(4){transform:none}
-  .panel{padding:28px 22px}
-  .panel:after{right:13px;font-size:8px}
-  .contact{padding:38px 17px}
+  .nav{padding:10px 13px}
+  .brand{font-size:11px}
+  .brand small{font-size:7px}
+  nav{gap:10px}
+  nav a{font-size:9px}
+  .hero{min-height:620px;padding:80px 15px 100px}
+  .hero-corner{font-size:30px}
+  .hero-corner.one{left:25px;top:25px}
+  .hero-corner.two{right:25px;top:25px}
+  .hero-corner.three{left:25px;bottom:25px}
+  .hero-corner.four{right:25px;bottom:25px}
+  .hero-seal{width:85px;height:85px;font-size:10px;right:5%;bottom:85px}
+  .hero-seal span{font-size:20px}
+  .vertical-note{font-size:7px}
+  .quicknav{gap:8px;padding:0 12px}
+  .quicknav a{font-size:11px;padding:13px 5px}
+  main{padding:80px 17px 45px}
+  .section{margin-bottom:90px}
+  .two-col{grid-template-columns:1fr;gap:17px}
+  .mini-card{min-height:145px}
+  .mini-card:nth-child(n){transform:none}
+  .intro-symbol{font-size:50px}
+  .intro-stamp{margin-top:25px}
 }
-@media(max-width:370px){
+@media(max-width:390px){
   .brand{font-size:10px}
   nav{gap:7px}
   nav a{font-size:8px}
+  .hero h1{font-size:38px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+  .reveal{opacity:1;transform:none}
+  .intro{display:none}
 }
 </style>
 </head>
+
 <body>
 
-<div class="topbar">✦ &nbsp; SOCIETY ARCHIVES &nbsp; · &nbsp; OFFICIAL RECORD &nbsp; · &nbsp; ESTABLISHED 2026 &nbsp; ✦</div>
+<!-- OPENING -->
+<div class="intro" id="intro">
+  <div class="intro-line left"></div>
+  <div class="intro-line right"></div>
+  <div class="intro-content">
+    <div class="intro-kicker">THE GRAND ARCHIVE OF PANTS</div>
+    <div class="intro-symbol">❧</div>
+    <h1>使用済みパンツ<br>愛護団体</h1>
+    <div class="intro-sub">ALREADY USED PANTS PRESERVATION SOCIETY</div>
+    <div class="intro-stamp">OFFICIALLY APPROVED</div>
+    <div class="intro-bottom">PLEASE ENTER THE ARCHIVE</div>
+  </div>
+</div>
+
+<div class="topbar">
+  ✦ ESTABLISHED IN 2026　／　THE MOST SERIOUS PANTS ORGANIZATION ✦
+</div>
 
 <header>
   <div class="nav">
@@ -311,118 +658,260 @@ footer strong{
 </header>
 
 <section class="hero" id="top">
-  <span class="corner c1">❧</span>
-  <span class="corner c2">❧</span>
-  <span class="corner c3">❧</span>
-  <span class="corner c4">❧</span>
-  <span class="hero-side left">PRESERVATION · TRADITION · RESPECT</span>
-  <span class="hero-side right">SOCIETY ARCHIVES · 2026</span>
+  <div class="hero-corner one">❧</div>
+  <div class="hero-corner two">❧</div>
+  <div class="hero-corner three">❧</div>
+  <div class="hero-corner four">❧</div>
+  <div class="vertical-note left">A SOCIETY OF GREAT IMPORTANCE</div>
+  <div class="vertical-note right">ARCHIVE No. 0001</div>
+
   <div class="hero-inner">
-    <div class="hero-kicker">THE ALREADY USED PANTS PRESERVATION SOCIETY</div>
-    <div class="hero-divider">✦ ───── ❦ ───── ✦</div>
-    <h1><span>使用済みパンツ<br>愛護団体</span></h1>
-    <p class="hero-sub">それは衣類ではない。パンツだ。</p>
-    <div class="hero-stamp">OFFICIAL SOCIETY · EST. 2026</div>
+    <div class="hero-kicker">✦ WELCOME TO THE OFFICIAL ARCHIVE ✦</div>
+    <h1><span>使用済みパンツ</span><span>愛護団体</span></h1>
+    <div class="hero-en">ALREADY USED PANTS PRESERVATION SOCIETY</div>
+    <p class="hero-tagline">それは衣類ではない。<strong>パンツだ。</strong></p>
   </div>
-  <div class="hero-bottom">WELCOME TO OUR ARCHIVES</div>
+
+  <div class="hero-seal">OFFICIAL<br><span>✦</span><br>ARCHIVE</div>
+  <div class="scroll">SCROLL TO DISCOVER</div>
 </section>
 
-<div class="quicknav">
-  <a href="#about"><small>CHAPTER I</small><strong>団体について</strong></a>
-  <a href="#activity"><small>CHAPTER II</small><strong>活動内容</strong></a>
-  <a href="#contact"><small>CHAPTER III</small><strong>接続</strong></a>
+<div class="ticker">
+  <div class="ticker-inner">
+    ✦ RESPECT THE PANTS ✦ THINK ABOUT THE PANTS ✦ PANTS HAVE A HISTORY ✦ THIS ORGANIZATION IS VERY SERIOUS ✦ RESPECT THE PANTS ✦
+  </div>
+</div>
+
+<div class="quicknav reveal">
+  <a href="#about"><small>CHAPTER I</small>団体について</a>
+  <a href="#activity"><small>CHAPTER II</small>活動記録</a>
+  <a href="#contact"><small>CHAPTER III</small>連絡窓口</a>
 </div>
 
 <main>
-  <section class="section" id="about">
-    <div class="section-head">
-      <div><span class="en">CHAPTER I · THE SOCIETY</span><h2>この団体について</h2></div>
+
+<section class="section" id="about">
+  <div class="section-head reveal">
+    <span class="en">CHAPTER I / ABOUT THE ORGANIZATION</span>
+    <h2>この団体について</h2>
+  </div>
+
+  <div class="panel reveal">
+    <p class="lead">
+      使用済みパンツ愛護団体は、<br>
+      <span class="accent">役目を終えたパンツという存在に、必要以上に真剣になる</span>
+      ための団体です。
+    </p>
+
+    <p>
+      それは衣類全般の話ではありません。あくまで、パンツ。
+      パンツという存在そのものについて考えます。
+    </p>
+
+    <div class="record">
+      <div class="record-number">01</div>
+      <div>
+        <small>ARCHIVE DOCUMENT</small>
+        <strong>団体設立に関する記録</strong>
+      </div>
     </div>
-    <div class="panel">
-      <p class="lead">
-        使用済みパンツ愛護団体は、<br>
-        <span class="accent">役目を終えたパンツという存在に、必要以上に真剣になる</span>ための団体です。
+
+    <p>
+      洗われ、干され、たたまれ、そして使われなくなったパンツ。
+      そこに価値があるかどうかは問題ではありません。
+    </p>
+    <p>
+      ただ、パンツであったという事実を雑に扱わない。
+      その精神こそが、我々の活動の原点です。
+    </p>
+
+    <button onclick="toggle('about-more',this)" aria-expanded="false">
+      さらに詳しい記録を読む ＋
+    </button>
+
+    <div id="about-more" class="hidden">
+      <p>
+        本団体の理念は、パンツの過去・現在・未来を見つめ直すことにあります。
+        なお、具体的な研究成果については現在も慎重に検討中です。
       </p>
-      <p>それは衣類全般の話ではありません。あくまで、パンツ。パンツという存在そのものについて考えます。</p>
-      <button onclick="toggle('about-more',this)" aria-expanded="false">記録を読む　＋</button>
-      <div id="about-more" class="hidden">
-        <p>洗われ、干され、たたまれ、そして使われなくなったパンツ。</p>
-        <p>そこに価値があるかどうかは問題ではありません。ただ、パンツであったという事実を雑に扱わないための団体です。</p>
+      <p>
+        重要なのは、結論を急がないこと。
+        そして、パンツについて考えているという事実を忘れないことです。
+      </p>
+      <p><strong>以上、極めて重要な記録として保存する。</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="activity">
+  <div class="section-head reveal">
+    <span class="en">CHAPTER II / OUR ACTIVITIES</span>
+    <h2>活動内容</h2>
+  </div>
+
+  <div class="two-col stagger">
+    <div class="mini-card reveal reveal-left" style="--delay:0ms">
+      <span class="card-mark">❧</span>
+      <span class="num">RECORD 001 / THINK</span>
+      <b>概念について考える</b>
+      使用済みパンツという概念について、真剣に考察します。
+    </div>
+
+    <div class="mini-card reveal reveal-right" style="--delay:120ms">
+      <span class="card-mark">✦</span>
+      <span class="num">RECORD 002 / RESPECT</span>
+      <b>価値を決めつけない</b>
+      パンツの価値を一方的に決めつけません。
+    </div>
+
+    <div class="mini-card reveal reveal-left" style="--delay:240ms">
+      <span class="card-mark">❖</span>
+      <span class="num">RECORD 003 / SINCERITY</span>
+      <b>必要以上に誠実に</b>
+      パンツに対して、必要以上に誠実でいます。
+    </div>
+
+    <div class="mini-card reveal reveal-right" style="--delay:360ms">
+      <span class="card-mark">✧</span>
+      <span class="num">RECORD 004 / POLICY</span>
+      <b>団体としての方針</b>
+      活動の姿勢と理念を大切にしています。
+    </div>
+  </div>
+
+  <div class="panel reveal" style="margin-top:35px">
+    <div class="record">
+      <div class="record-number">02</div>
+      <div>
+        <small>IMPORTANT NOTICE</small>
+        <strong>活動方針に関する補足資料</strong>
       </div>
     </div>
-  </section>
 
-  <section class="section" id="activity">
+    <ul class="action-list">
+      <li>パンツについて考える。</li>
+      <li>パンツの尊厳を忘れない。</li>
+      <li>パンツに関する議論を続ける。</li>
+      <li>必要以上に立派な記録を残す。</li>
+    </ul>
+
+    <button onclick="toggle('activity-more',this)" aria-expanded="false">
+      重要資料を開く ＋
+    </button>
+
+    <div id="activity-more" class="hidden">
+      <p>
+        本団体は、パンツを集めたり、売ったり、配ったりはしません。
+      </p>
+      <p>
+        使用済みパンツという存在を、雑に消費しない姿勢そのものが活動です。
+      </p>
+      <p>
+        なお、活動内容の大部分は現在も検討段階にあります。
+        これは決して活動していないという意味ではありません。
+      </p>
+    </div>
+
+    <div class="notice">
+      <strong>【重要通達】</strong><br>
+      本団体は、使用済みパンツの収集・販売・配布を行うものではありません。
+      誤解のないようお願いいたします。
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    ✦ THE ARCHIVE NEVER FORGETS ✦ EVERY PANTS HAS A STORY ✦ KEEP CALM AND RESPECT THE PANTS ✦ THE ARCHIVE NEVER FORGETS ✦
+  </div>
+</div>
+
+<section class="section" id="contact" style="margin-top:100px">
+  <div class="contact reveal">
+    <div class="contact-seal">❧</div>
     <div class="section-head">
-      <div><span class="en">CHAPTER II · OUR ACTIVITIES</span><h2>活動内容</h2></div>
+      <span class="en">CHAPTER III / GET IN TOUCH</span>
+      <h2>連絡窓口</h2>
     </div>
 
-    <div class="two-col">
-      <div class="mini-card">
-        <span class="num">RECORD No. 001 / THINK</span>
-        <b>概念について考える</b>
-        使用済みパンツという概念について考えます。
-      </div>
-      <div class="mini-card">
-        <span class="num">RECORD No. 002 / RESPECT</span>
-        <b>価値を決めつけない</b>
-        パンツの価値を一方的に決めつけません。
-      </div>
-      <div class="mini-card">
-        <span class="num">RECORD No. 003 / SINCERITY</span>
-        <b>必要以上に誠実に</b>
-        パンツに対して、必要以上に誠実でいます。
-      </div>
-      <div class="mini-card">
-        <span class="num">RECORD No. 004 / POLICY</span>
-        <b>団体としての方針</b>
-        活動の姿勢を大切にしています。
-      </div>
-    </div>
+    <p>
+      使用済みパンツ愛護団体 公式LINE
+    </p>
+    <p>
+      ご質問・お問い合わせはこちらから。
+    </p>
 
-    <div class="panel" style="margin-top:35px">
-      <p class="lead">当団体の基本方針</p>
-      <p>パンツという存在に対して、真剣に、そして誠実に向き合うこと。</p>
-      <button onclick="toggle('activity-more',this)" aria-expanded="false">詳細資料をひらく　＋</button>
-      <div id="activity-more" class="hidden">
-        <p>この団体は、パンツを集めたり、売ったり、配ったりはしません。</p>
-        <p>使用済みパンツという存在を、雑に消費しない姿勢そのものが活動です。</p>
-      </div>
-      <div class="notice">
-        <strong>NOTICE / お知らせ</strong><br>
-        本団体は、使用済みパンツの収集・販売・配布を行うものではありません。
-      </div>
-    </div>
-  </section>
+    <a class="line-button"
+       href="https://lin.ee/TdJMR8t"
+       target="_blank"
+       rel="noopener noreferrer">
+       公式LINEをひらく ↗
+    </a>
+  </div>
+</section>
 
-  <section class="section" id="contact">
-    <div class="contact">
-      <div class="section-head">
-        <div><span class="en">CHAPTER III · CORRESPONDENCE</span><h2>接続</h2></div>
-      </div>
-      <div class="seal">OFFICIAL<br>SEAL<br>2026</div>
-      <p>使用済みパンツ愛護団体 公式LINE</p>
-      <a class="line-button" href="https://lin.ee/TdJMR8t" target="_blank" rel="noopener noreferrer">公式LINEをひらく　↗</a>
-    </div>
-  </section>
 </main>
 
 <footer>
-  <div class="footer-top">❦ ───────── ✦ ───────── ❦</div>
   <strong>使用済みパンツ愛護団体</strong>
-  ALREADY USED PANTS PRESERVATION SOCIETY<br>
-  © 2026 · ALL RIGHTS RESERVED · FICTIONAL ORGANIZATION
+  <div class="footer-en">
+    ALREADY USED PANTS PRESERVATION SOCIETY
+  </div>
+  <div class="footer-small">
+    © 2026 使用済みパンツ愛護団体 / Fictional Organization
+    <br>
+    ALL RIGHTS RESERVED. PANTS INCLUDED.
+  </div>
+  <div style="margin-top:20px;color:#8b7549;font-size:22px">❧ ✦ ❧</div>
 </footer>
 
 <script>
+/* OPENING */
+window.addEventListener("load",()=>{
+  const intro=document.getElementById("intro");
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if(reduced){
+    intro.remove();
+    return;
+  }
+
+  setTimeout(()=>{
+    intro.classList.add("hide");
+    setTimeout(()=>intro.remove(),1100);
+  },4400);
+});
+
+/* ACCORDION */
 function toggle(id,button){
   const target=document.getElementById(id);
-  const isHidden=target.classList.toggle("hidden");
-  button.setAttribute("aria-expanded",String(!isHidden));
-  button.textContent=isHidden
-    ? (id==="about-more"?"記録を読む　＋":"詳細資料をひらく　＋")
-    : "閉じる　−";
+  const opening=target.classList.contains("hidden");
+
+  target.classList.toggle("hidden");
+  button.setAttribute("aria-expanded",String(opening));
+
+  const labels={
+    "about-more":["さらに詳しい記録を読む ＋","記録を閉じる −"],
+    "activity-more":["重要資料を開く ＋","資料を閉じる −"]
+  };
+
+  button.textContent=opening?labels[id][1]:labels[id][0];
 }
+
+/* SCROLL REVEAL */
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+  observer.observe(el);
+});
 </script>
+
 </body>
 </html>
